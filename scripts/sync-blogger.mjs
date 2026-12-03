@@ -84,10 +84,25 @@ function textOf(html) {
     .trim();
 }
 
+/* Thumbnail Blogger dalam dua format:
+   - path style : .../s72-c/NAMA.jpg  -> ganti segmen /s72-c/ jadi /w640/
+   - query style: .../IMGID=s72-c    -> ganti =s72-c jadi =w640
+   Yang tidak tergantikan berakhir sebagai og:image berukuran 72px, sehingga
+   WhatsApp/Telegram tidak menampilkan foto artikel (butuh >=300px). */
+function upgradeBloggerImage(url) {
+  let u = String(url || '');
+  if (!u) return u;
+  // query style: =s72-c, =s220-c, =s72, =w120-h120-c, dll
+  u = u.replace(/=[sw]\d+(-h\d+)?(-c)?(\?|$)/, (m, _h, _c, end) => '=w640' + end);
+  // path style: /s72-c/ -> /w640/
+  u = u.replace(/\/s\d+(-h\d+)?(-c)?\//, '/w640/');
+  return u;
+}
+
 function thumbOf(e, html) {
-  if (e['media$thumbnail']) return e['media$thumbnail'].url.replace(/\/s\d+(-c)?\//, '/w640/');
+  if (e['media$thumbnail']) return upgradeBloggerImage(e['media$thumbnail'].url);
   const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
-  if (m) return m[1];
+  if (m) return upgradeBloggerImage(m[1]);
   const y = html.match(/youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{6,})/);
   if (y) return `https://img.youtube.com/vi/${y[1]}/hqdefault.jpg`;
   return DEFAULT_IMAGE;
@@ -204,6 +219,9 @@ function articlePage({ title, description, image, pageUrl, date, body, type = 'N
 <meta property="og:image" content="${esc(img)}">
 <meta property="og:url" content="${esc(url)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${t}">
+<meta name="twitter:description" content="${d}">
+<meta name="twitter:image" content="${esc(img)}">
 <script type="application/ld+json">${ld}</script>
 <link rel="icon" href="${DEFAULT_IMAGE}" type="image/webp">
 ${FONT_LINKS}

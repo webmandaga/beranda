@@ -274,7 +274,7 @@ body::before {
 .share-caret { font-size: 0.65rem; transition: transform 0.3s; display: inline-flex; }
 .share-caret svg { width: 14px; height: 14px; fill: currentColor; display: block; }
 .share-ico { display: inline-flex; align-items: center; justify-content: center; }
-.share-ico svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+.share-ico svg { width: 16px; height: 16px; fill: currentColor; display: block; }
 .share-wrap.open .share-caret { transform: rotate(180deg); }
 
 .share-menu {
@@ -299,11 +299,11 @@ body::before {
 .share-item:hover { background: #F4F1FE; }
 .share-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
 .si-ico {
-    width: 34px; height: 34px; border-radius: 10px;
+    width: 30px; height: 30px; border-radius: 10px;
     display: inline-flex; align-items: center; justify-content: center;
     color: #ffffff; flex-shrink: 0;
 }
-.si-ico svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+.si-ico svg { width: 16px; height: 16px; fill: currentColor; display: block; }
 .share-sep { height: 1px; background: #eee; margin: 6px 8px; }
 .sh-wa { background: #25D366; } .sh-fb { background: #1877F2; } .sh-x { background: #000000; } .sh-tg { background: #229ED9; }
 .sh-ig { background: linear-gradient(45deg, #f09433, #dc2743 55%, #bc1888); } .sh-tt { background: #111111; } .sh-copy { background: var(--accent); } .sh-native { background: #6b5aa8; }
